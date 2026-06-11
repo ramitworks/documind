@@ -1,0 +1,25 @@
+{
+  "name": "documind",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chat with your documents — a full-stack RAG application powered by React, Node.js and the free Google Gemini API",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,client -c yellow,cyan \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w server && npm run build -w client",
+    "start": "npm run start -w server",
+    "typecheck": "npm run typecheck -w server && npm run typecheck -w client"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "overrides": {
+    "shell-quote": "^1.8.4"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

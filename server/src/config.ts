@@ -6,7 +6,10 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 dotenv.config({ path: path.resolve(__dirname, "../.env") });
 
 export const config = {
-  port: Number(process.env.PORT) || 5174,
+  // API_PORT, not PORT: hosting/dev harnesses inject PORT for the front-facing
+  // process, and inheriting it here would collide with the Vite client and
+  // break its hard-coded proxy to 5174.
+  port: Number(process.env.API_PORT) || 5174,
   geminiApiKey: process.env.GEMINI_API_KEY ?? "",
   chatModel: process.env.CHAT_MODEL || "gemini-2.5-flash",
   embeddingModel: process.env.EMBEDDING_MODEL || "gemini-embedding-001",

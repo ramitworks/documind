@@ -100,9 +100,6 @@ export default function App() {
         </div>
         <UploadZone onUpload={handleUpload} uploading={uploading} />
         <DocumentList documents={documents} onDelete={handleDelete} />
-        <footer className="sidebar-footer">
-          Powered by Gemini · free tier
-        </footer>
       </aside>
 
       <main className="chat-area">
